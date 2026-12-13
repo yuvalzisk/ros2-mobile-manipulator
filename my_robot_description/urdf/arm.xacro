@@ -1,0 +1,116 @@
+<?xml version="1.0"?>
+<robot xmlns:xacro="http://www.ros.org/wiki/xacro">
+        <link name="arm_base_link">
+            <visual>
+            <origin xyz="0 0 0.01" rpy="0 0 0"/>
+            <geometry>
+                <box size="0.1 0.1 0.02"/>
+            </geometry>
+            <material name="arm_orange">
+                <color rgba="1.0 0.5 0.0 1.0"/>
+            </material>
+            </visual>
+            <collision>
+                <origin xyz="0 0 0.01" rpy="0 0 0"/>
+                <geometry>
+                    <box size="0.1 0.1 0.02"/>
+                </geometry>
+            </collision>
+            <inertial>
+                <origin xyz="0 0 0.01" rpy="0 0 0"/>
+                <mass value="0.5"/>
+                <inertia ixx="0.00433333" ixy="0" ixz="0"
+                        iyy="0.00433333" iyz="0" izz="0.00833333"/>
+            </inertial>
+        </link> 
+        <link name="forearm_link">
+            <visual>
+            <origin xyz="0 0 0.15" rpy="0 0 0"/>
+            <geometry>
+                <cylinder radius="0.02" length="0.3"/>
+            </geometry>
+            <material name="arm_yellow">
+                <color rgba="1.0 1.0 0.0 1.0"/>
+            </material>
+            </visual>
+            <collision>
+                <origin xyz="0 0 0.15" rpy="0 0 0"/>
+                <geometry>
+                    <cylinder radius="0.02" length="0.3"/>
+                </geometry>
+            </collision>
+             <inertial>
+                <origin xyz="0 0 0.15" rpy="0 0 0"/>
+                <mass value="0.3"/>
+                <inertia ixx="0.00228" ixy="0" ixz="0"
+                        iyy="0.00228" iyz="0" izz="0.00006"/>
+            </inertial>
+        </link>
+
+        <joint name="arm_base_to_forearm_joint" type="revolute">
+            <parent link="arm_base_link"/>
+            <child link="forearm_link"/>
+            <origin xyz="0 0 0.02" rpy="0 0 0"/>
+            <axis xyz="0 1 0"/>
+            <limit lower="0" upper="${pi / 2}" effort="100" velocity="100"/>
+            <dynamics friction="0.3" damping="0.3"/>
+        </joint>
+
+
+
+        <link name="hand_link">
+            <visual>
+            <origin xyz="0 0 0.15" rpy="0 0 0"/>
+            <geometry>
+                <cylinder radius="0.02" length="0.3"/>
+            </geometry>
+            <material name="arm_orange"/>
+            </visual>
+            <collision>
+                <origin xyz="0 0 0.15" rpy="0 0 0"/>
+                <geometry>
+                    <cylinder radius="0.02" length="0.3"/>
+                </geometry>
+            </collision>
+             <inertial>
+                <origin xyz="0 0 0.15" rpy="0 0 0"/>
+                <mass value="0.3"/>
+                <inertia ixx="0.00228" ixy="0" ixz="0"
+                        iyy="0.00228" iyz="0" izz="0.00006"/>
+            </inertial>
+        </link>
+
+        <joint name="forearm_to_hand_joint" type="revolute">
+            <parent link="forearm_link"/>
+            <child link="hand_link"/>
+            <origin xyz="0 0 0.3" rpy="0 0 0"/>
+            <axis xyz="0 1 0"/>
+            <limit lower="0" upper="${pi / 2}" effort="100" velocity="100"/>
+            <dynamics friction="0.3" damping="0.3"/>
+        </joint>
+
+
+        <gazebo>
+            
+                    <plugin filename="gz-sim-joint-position-controller-system"
+                name="gz::sim::systems::JointPositionController">
+
+            <joint_name>arm_base_to_forearm_joint</joint_name>
+            <p_gain>5.0</p_gain>
+
+        </plugin>
+
+        <plugin filename="gz-sim-joint-position-controller-system"
+                name="gz::sim::systems::JointPositionController">
+
+            <joint_name>forearm_to_hand_joint</joint_name>
+            <p_gain>3.0</p_gain>
+
+        </plugin>
+        </gazebo>
+
+
+
+
+
+</robot>
